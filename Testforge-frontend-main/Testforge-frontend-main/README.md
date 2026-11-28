@@ -1,16 +1,56 @@
-# React + Vite
+# TestForge — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A React + Vite frontend application for **TestForge** (Team 7), built to configure, execute, schedule, and monitor API tests alongside a Spring Boot backend.
 
-Currently, two official plugins are available:
+## Features
+- **Dashboard:** Real-time execution metrics (Total Tests, Passed, Failed, Success Rate) and recent activity feed.
+- **Test Runner:** Configure and queue asynchronous HTTP API tests (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`) with JSON query parameters and request bodies.
+- **Reports:** Filterable and paginated test execution history with a detailed modal view for request/response inspection.
+- **Background Tasks:** Live polling monitor for running test suites with progress bars and on-demand cache clearing.
+- **Scheduled Tasks:** Configure automated background cache-clearing intervals.
+- **Settings:** Manage workspace details and email selected test reports to teammates.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Getting Started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Prerequisites
+- **Node.js** (v18+ recommended)
+- **Spring Boot Backend** running on `http://localhost:8080`
 
-## Expanding the Oxlint configuration
+### Installation & Development
+```bash
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+### Production Build & Lint
+```bash
+npm run build
+npm run lint
+```
+
+---
+
+## Running Unit & Component Tests
+
+This project uses **Jest** and **React Testing Library** to verify routing, form validation, state updates, and backend API integrations.
+
+### Run All Test Suites
+```bash
+npm test
+```
+
+### Run Tests with Code Coverage
+```bash
+npm test -- --coverage
+```
+
+### Included Test Suites
+- `src/App.test.jsx` — Sidebar branding, layout, and route navigation
+- `src/Dashboard.test.jsx` — Metrics calculation, recent activity feed, and offline fallback
+- `src/TestRunner.test.jsx` — Form validation, JSON parsing, query parameter building, and async queueing
+- `src/Reports.test.jsx` — Report filtering, pagination, offline fallback, and report detail modal
+- `src/BackgroundTasks.test.jsx` — Live task status badges, progress bars, polling, and cache clearing
+- `src/ScheduledTasks.test.jsx` — Cache-clear interval controls, enable/pause toggle, and schedule persistence
+- `src/Settings.test.jsx` — Workspace settings, report selection, and email delivery
